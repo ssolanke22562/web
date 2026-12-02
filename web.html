@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Royal Spice Restaurant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #171717;
+    color: white;
+}
+
+/* NAVBAR */
+
+header {
+    background: #222;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: orange;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: orange;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 480px;
+    background:
+    linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+    color: #ffa500;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 19px;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: auto;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: orange;
+    color: black;
+    padding: 14px 30px;
+    margin-top: 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* SECTION HEADING */
+
+.section-title {
+    text-align: center;
+    padding: 55px 15px 30px;
+}
+
+.section-title h2 {
+    color: orange;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #ccc;
+}
+
+/* SPECIAL DISHES */
+
+.recipes {
+    padding: 20px 8% 65px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.recipe-card {
+    background: #292929;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,.4);
+}
+
+.recipe-card:hover {
+    transform: translateY(-10px);
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.recipe-info {
+    padding: 22px;
+}
+
+.recipe-info h3 {
+    color: orange;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.recipe-info p {
+    color: #ddd;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.price {
+    color: #ffb347;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 15px;
+    display: block;
+}
+
+.order-btn {
+    display: inline-block;
+    background: orange;
+    color: black;
+    padding: 11px 22px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    background: #242424;
+    padding: 65px 10%;
+    text-align: center;
+}
+
+.about h2 {
+    color: orange;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #ddd;
+    line-height: 1.9;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* CONTACT SECTION */
+
+.contact {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.contact h2 {
+    color: orange;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    background: #292929;
+    padding: 30px;
+    border-radius: 12px;
+    line-height: 2.2;
+}
+
+.contact-box p {
+    color: #ddd;
+}
+
+.contact-box strong {
+    color: orange;
+}
+
+.contact-box a {
+    color: #ffb347;
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0d0d0d;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+footer span {
+    color: orange;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 850px) {
+    .recipes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .recipes {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="logo">Royal Spice</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#recipes">Special Dishes</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Welcome to Royal Spice Restaurant</h1>
+
+        <p>
+            Experience the authentic taste of Indian cuisine.
+            Enjoy delicious food, fresh ingredients and
+            unforgettable flavours with your family and friends.
+        </p>
+
+        <a href="#recipes" class="hero-btn">
+            Explore Our Special Dishes
+        </a>
+
+    </div>
+
+</section>
+
+<!-- SPECIAL RECIPES -->
+
+<div class="section-title" id="recipes">
+
+    <h2>Our 3 Special Recipes</h2>
+
+    <p>Discover the delicious signature dishes of our restaurant.</p>
+
+</div>
+
+<section class="recipes">
+
+    <!-- RECIPE 1 -->
+
+    <div class="recipe-card">
+
+        <img
+        src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=80"
+        alt="Chicken Biryani">
+
+        <div class="recipe-info">
+
+            <h3>Royal Chicken Biryani</h3>
+
+            <p>
+                A traditional Indian delicacy prepared with
+                aromatic basmati rice, juicy chicken pieces,
+                fresh herbs and a special blend of royal spices.
+                Slow-cooked to perfection for a rich and
+                unforgettable taste.
+            </p>
+
+            <span class="price">₹220</span>
+
+            <a href="#contact" class="order-btn">
+                Order Now
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- RECIPE 2 -->
+
+    <div class="recipe-card">
+
+        <img
+        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80"
+        alt="Butter Chicken">
+
+        <div class="recipe-info">
+
+            <h3>Special Butter Chicken</h3>
+
+            <p>
+                Tender chicken cooked in a creamy tomato gravy
+                with butter, fresh cream and traditional Indian
+                spices. Served with a rich flavour that makes
+                every bite special.
+            </p>
+
+            <span class="price">₹250</span>
+
+            <a href="#contact" class="order-btn">
+                Order Now
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- RECIPE 3 -->
+
+    <div class="recipe-card">
+
+        <img
+        src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80"
+        alt="Paneer Masala">
+
+        <div class="recipe-info">
+
+            <h3>Punjabi Paneer Masala</h3>
+
+            <p>
+                Fresh paneer cubes cooked in a delicious
+                onion-tomato gravy with aromatic spices,
+                butter and fresh coriander. A perfect
+                vegetarian treat for every food lover.
+            </p>
+
+            <span class="price">₹180</span>
+
+            <a href="#contact" class="order-btn">
+                Order Now
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT RESTAURANT -->
+
+<section class="about" id="about">
+
+    <h2>About Our Restaurant</h2>
+
+    <p>
+        Royal Spice Restaurant is a place where traditional
+        Indian flavours meet quality and hospitality.
+        We prepare every dish using carefully selected
+        ingredients and authentic spices.
+
+        Our mission is to provide delicious food,
+        excellent service and a wonderful dining
+        experience for every customer.
+
+        Visit us with your family and friends and
+        enjoy the real taste of India!
+    </p>
+
+</section>
+
+<!-- CONTACT DETAILS -->
+
+<section class="contact" id="contact">
+
+    <h2>Visit & Contact Us</h2>
+
+    <div class="contact-box">
+
+        <p><strong>Restaurant Name:</strong> Royal Spice Restaurant</p>
+
+        <p><strong>Address:</strong> Main Market Road,
+        Near City Garden, Pune, Maharashtra - 411001</p>
+
+        <p><strong>Phone:</strong>
+        <a href="tel:+919876543210">+91 98765 43210</a></p>
+
+        <p><strong>Email:</strong>
+        <a href="mailto:royalspice@example.com">
+        royalspice@example.com</a></p>
+
+        <p><strong>Opening Hours:</strong>
+        10:00 AM – 11:00 PM</p>
+
+        <p><strong>Available:</strong>
+        Dine-In | Takeaway | Family Dining</p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 <span>Royal Spice Restaurant</span>.
+        All Rights Reserved.
+    </p>
+
+    <p>Made with ❤️ for Food Lovers</p>
+
+</footer>
+
+</body>
+</html>
