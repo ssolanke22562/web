@@ -3,15 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Royal Spice Restaurant</title>
+<title>Royal Spice Restaurant — Authentic Indian Fine Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --bg-primary: #0e0e11;
+    --bg-secondary: #16161b;
+    --bg-card: #1d1d24;
+    --bg-elevated: #25252e;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(245, 158, 11, 0.35);
+    --accent: #f59e0b;
+    --accent-hover: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.14);
+    --text-primary: #f7f5f0;
+    --text-secondary: #b8b5ad;
+    --text-muted: #7f7c75;
+    --veg: #22c55e;
+    --nonveg: #ef4444;
+    --success: #10b981;
+    --danger: #ef4444;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 html {
@@ -19,463 +43,2194 @@ html {
 }
 
 body {
-    background: #171717;
-    color: white;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
-/* NAVBAR */
+h1, h2, h3, .serif {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* TOP BAR & NAVBAR */
+.topbar {
+    background: #141418;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 8px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topbar-left, .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.table-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-accent);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--accent-hover);
+    font-weight: 600;
+}
+
+.table-pill select {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+}
+
+.table-pill select option {
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
 
 header {
-    background: #222;
-    padding: 20px 8%;
+    background: rgba(14, 14, 17, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 16px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 900;
 }
 
 .logo {
-    color: orange;
-    font-size: 27px;
-    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    display: grid;
+    place-items: center;
+    color: #111;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo-text strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: 0.3px;
+}
+
+.logo-text span {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 15px;
+    color: var(--text-secondary);
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.2s;
 }
 
 nav a:hover {
-    color: orange;
+    color: var(--accent);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #111;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--border-accent);
+    color: var(--accent-hover);
+}
+
+.btn-outline:hover {
+    background: var(--accent-soft);
+}
+
+.btn-ghost {
+    background: var(--bg-elevated);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+}
+
+.btn-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-danger-soft {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #fca5a5;
+}
+
+.btn-danger-soft:hover {
+    background: rgba(239, 68, 68, 0.24);
+}
+
+.cart-badge {
+    background: #111;
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 18px;
 }
 
 /* HERO SECTION */
-
 .hero {
-    min-height: 480px;
+    min-height: 540px;
     background:
-    linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
-    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80");
-
+        linear-gradient(180deg, rgba(14, 14, 17, 0.72) 0%, rgba(14, 14, 17, 0.88) 100%),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80");
     background-size: cover;
     background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 30px;
+    padding: 70px 6%;
+}
+
+.hero-content {
+    max-width: 780px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-accent);
+    color: var(--accent-hover);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
 }
 
 .hero-content h1 {
-    font-size: 50px;
-    color: #ffa500;
-    margin-bottom: 20px;
+    font-size: clamp(34px, 5vw, 56px);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 span {
+    color: var(--accent);
 }
 
 .hero-content p {
-    font-size: 19px;
-    line-height: 1.7;
-    max-width: 650px;
-    margin: auto;
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin: 0 auto 30px;
 }
 
-.hero-btn {
-    display: inline-block;
-    background: orange;
-    color: black;
-    padding: 14px 30px;
-    margin-top: 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
 }
 
-/* SECTION HEADING */
+.hero-actions .btn {
+    padding: 13px 24px;
+    font-size: 15px;
+    border-radius: 999px;
+}
 
-.section-title {
+/* QUICK SERVICE STRIP */
+.service-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 28px 6%;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.service-tile {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    text-align: left;
+}
+
+.service-tile:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+}
+
+.service-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.service-tile h4 {
+    font-size: 15px;
+    margin-bottom: 2px;
+    color: var(--text-primary);
+}
+
+.service-tile p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+/* SECTION HEADERS */
+.section {
+    padding: 72px 6%;
+}
+
+.section-alt {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
     text-align: center;
-    padding: 55px 15px 30px;
+    max-width: 660px;
+    margin: 0 auto 42px;
 }
 
-.section-title h2 {
-    color: orange;
-    font-size: 35px;
-    margin-bottom: 12px;
+.section-kicker {
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
 }
 
-.section-title p {
-    color: #ccc;
+.section-header h2 {
+    font-size: clamp(28px, 3.5vw, 40px);
+    color: var(--text-primary);
+    margin-bottom: 10px;
 }
 
-/* SPECIAL DISHES */
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 15.5px;
+}
 
-.recipes {
-    padding: 20px 8% 65px;
+/* DYNAMIC MENU CONTROLS */
+.menu-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    background: var(--bg-card);
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+}
+
+.category-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-btn:hover {
+    border-color: var(--border-accent);
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111;
+}
+
+.menu-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    min-width: 220px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: var(--accent);
+}
+
+.diet-select {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* MENU GRID */
+.menu-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    gap: 24px;
 }
 
-.recipe-card {
-    background: #292929;
-    border-radius: 15px;
+.dish-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
     overflow: hidden;
-    transition: .3s;
-    box-shadow: 0 5px 20px rgba(0,0,0,.4);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, border-color 0.25s;
 }
 
-.recipe-card:hover {
-    transform: translateY(-10px);
+.dish-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-accent);
 }
 
-.recipe-card img {
+.dish-media {
+    position: relative;
+    height: 210px;
+    background: #141418;
+    overflow: hidden;
+}
+
+.dish-media img {
     width: 100%;
-    height: 230px;
+    height: 100%;
     object-fit: cover;
+    transition: transform 0.4s ease;
 }
 
-.recipe-info {
-    padding: 22px;
+.dish-card:hover .dish-media img {
+    transform: scale(1.04);
 }
 
-.recipe-info h3 {
-    color: orange;
-    font-size: 23px;
-    margin-bottom: 12px;
+.dish-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
 }
 
-.recipe-info p {
-    color: #ddd;
-    line-height: 1.7;
+.diet-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(14, 14, 17, 0.85);
+    backdrop-filter: blur(6px);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.diet-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.diet-dot.veg { background: var(--veg); }
+.diet-dot.nonveg { background: var(--nonveg); }
+
+.chef-tag {
+    background: rgba(245, 158, 11, 0.92);
+    color: #111;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.dish-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.dish-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.dish-body h3 {
+    font-size: 20px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.dish-body p {
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.dish-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.dish-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-hover);
+}
+
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.qty-control button {
+    background: transparent;
+    border: none;
+    color: var(--accent-hover);
+    width: 32px;
+    height: 34px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.qty-control button:hover {
+    background: var(--accent-soft);
+}
+
+.qty-control span {
+    min-width: 28px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.empty-menu {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 20px;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-subtle);
+    color: var(--text-secondary);
+}
+
+/* BOOK A TABLE & SERVICE GRID */
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+}
+
+.panel h3 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.panel-sub {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.form-control {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+}
+
+.reservations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.booking-item {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.booking-item strong {
+    color: var(--accent-hover);
     font-size: 14px;
 }
 
-.price {
-    color: #ffb347;
-    font-size: 22px;
-    font-weight: bold;
-    margin-top: 15px;
-    display: block;
+.booking-item p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 3px;
 }
 
-.order-btn {
+.status-pill {
     display: inline-block;
-    background: orange;
-    color: black;
-    padding: 11px 22px;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-top: 15px;
-    font-weight: bold;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
 }
 
-/* ABOUT SECTION */
+/* ABOUT & CONTACT */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 32px;
+}
 
-.about {
-    background: #242424;
-    padding: 65px 10%;
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 24px;
     text-align: center;
 }
 
-.about h2 {
-    color: orange;
-    font-size: 32px;
-    margin-bottom: 20px;
+.stat-card strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--accent);
+    margin-bottom: 6px;
 }
 
-.about p {
-    color: #ddd;
-    line-height: 1.9;
-    max-width: 850px;
-    margin: auto;
+.stat-card span {
+    color: var(--text-secondary);
+    font-size: 14px;
 }
 
-/* CONTACT SECTION */
-
-.contact {
-    padding: 60px 8%;
-    text-align: center;
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
-.contact h2 {
-    color: orange;
-    font-size: 32px;
-    margin-bottom: 25px;
+.contact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 24px;
 }
 
-.contact-box {
-    max-width: 650px;
-    margin: auto;
-    background: #292929;
-    padding: 30px;
-    border-radius: 12px;
-    line-height: 2.2;
+.contact-card h4 {
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-size: 16px;
 }
 
-.contact-box p {
-    color: #ddd;
-}
-
-.contact-box strong {
-    color: orange;
-}
-
-.contact-box a {
-    color: #ffb347;
-    text-decoration: none;
+.contact-card p, .contact-card a {
+    color: var(--text-secondary);
+    font-size: 14.5px;
+    line-height: 1.7;
 }
 
 /* FOOTER */
-
 footer {
-    background: #0d0d0d;
+    background: #09090b;
+    border-top: 1px solid var(--border-subtle);
     text-align: center;
-    padding: 25px;
-    color: #aaa;
-    font-size: 14px;
+    padding: 30px 6%;
+    color: var(--text-muted);
+    font-size: 13.5px;
 }
 
 footer span {
-    color: orange;
+    color: var(--accent);
 }
 
-/* MOBILE RESPONSIVE */
+/* FLOATING ACTION BAR */
+.floating-dock {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    display: flex;
+    gap: 10px;
+    z-index: 950;
+}
 
-@media(max-width: 850px) {
-    .recipes {
+.dock-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s;
+}
+
+.dock-btn:hover {
+    transform: translateY(-2px);
+}
+
+.dock-waiter {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-accent);
+}
+
+.dock-bill {
+    background: var(--accent);
+    color: #111;
+}
+
+/* DRAWERS & MODALS */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    z-index: 1000;
+}
+
+.overlay.open {
+    display: block;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    right: -520px;
+    width: min(490px, 100vw);
+    height: 100vh;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-subtle);
+    z-index: 1010;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.28s ease;
+}
+
+.drawer.open {
+    right: 0;
+}
+
+.drawer-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drawer-header h3 {
+    font-size: 22px;
+}
+
+.close-btn {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.drawer-footer {
+    padding: 18px 24px;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+}
+
+.cart-item-info h4 {
+    font-size: 14.5px;
+    margin-bottom: 3px;
+}
+
+.cart-item-info span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.bill-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+}
+
+.bill-row.total {
+    border-top: 1px dashed var(--border-subtle);
+    padding-top: 10px;
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent-hover);
+}
+
+.pill-choices {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.choice-chip {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.choice-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-hover);
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.96);
+    width: min(520px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    z-index: 1020;
+    display: none;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal.open {
+    display: block;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.waiter-presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.preset-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.preset-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+}
+
+.receipt-sheet {
+    background: #fff;
+    color: #111;
+    border-radius: var(--radius-md);
+    padding: 24px;
+    font-size: 13.5px;
+}
+
+.receipt-sheet h3 {
+    color: #111;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.receipt-divider {
+    border-top: 1px dashed #999;
+    margin: 12px 0;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+
+.upi-box {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* TOAST */
+.toast-container {
+    position: fixed;
+    top: 82px;
+    right: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1100;
+}
+
+.toast {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-accent);
+    color: var(--text-primary);
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    font-size: 13.5px;
+    max-width: 340px;
+    animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 980px) {
+    .menu-grid, .about-grid, .contact-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+    .service-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
 }
 
-@media(max-width: 600px) {
-    header {
+@media (max-width: 720px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-subtle);
         flex-direction: column;
-        gap: 15px;
+        padding: 18px 6%;
+        gap: 14px;
     }
-
-    nav a {
-        margin: 0 7px;
+    nav.mobile-open {
+        display: flex;
+    }
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+    .menu-grid, .about-grid, .contact-grid, .service-strip, .form-grid, .waiter-presets {
+        grid-template-columns: 1fr;
+    }
+    .floating-dock {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        justify-content: space-between;
+    }
+    .dock-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 12px 10px;
         font-size: 13px;
     }
+}
 
-    .hero-content h1 {
-        font-size: 34px;
+/* PRINT RECEIPT ONLY */
+@media print {
+    body * {
+        visibility: hidden;
     }
-
-    .recipes {
-        grid-template-columns: 1fr;
+    #receiptModal, #receiptModal * {
+        visibility: visible;
+    }
+    #receiptModal {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        max-height: none;
+        background: #fff;
+        color: #000;
+    }
+    .no-print {
+        display: none !important;
     }
 }
 </style>
 </head>
-
 <body>
 
+<!-- TOP UTILITY BAR -->
+<div class="topbar">
+    <div class="topbar-left">
+        <span>Open Daily: 10:00 AM – 11:00 PM</span>
+        <span>•</span>
+        <span>Main Market Road, Pune</span>
+    </div>
+    <div class="topbar-right">
+        <div class="table-pill">
+            <span>Active Table:</span>
+            <select id="activeTableSelect" aria-label="Select active table">
+                <option value="Table 01">Table 01</option>
+                <option value="Table 02">Table 02</option>
+                <option value="Table 03">Table 03</option>
+                <option value="Table 04">Table 04</option>
+                <option value="Table 05">Table 05</option>
+                <option value="Table 06">Table 06</option>
+                <option value="Garden 01">Garden 01</option>
+                <option value="Garden 02">Garden 02</option>
+                <option value="VIP Booth">VIP Booth</option>
+                <option value="Takeaway">Takeaway</option>
+            </select>
+        </div>
+    </div>
+</div>
+
 <!-- NAVBAR -->
-
 <header>
-    <div class="logo">Royal Spice</div>
+    <a href="#home" class="logo">
+        <div class="logo-mark">R</div>
+        <div class="logo-text">
+            <strong>Royal Spice</strong>
+            <span>Fine Indian Dining</span>
+        </div>
+    </a>
 
-    <nav>
+    <nav id="mainNav">
         <a href="#home">Home</a>
-        <a href="#recipes">Special Dishes</a>
+        <a href="#menu">Menu</a>
+        <a href="#book-table">Book Table</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
     </nav>
+
+    <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openWaiterModal()">
+            🔔 Call Waiter
+        </button>
+        <button class="btn btn-primary" onclick="openBillDrawer()">
+            🧾 Bill & Order <span class="cart-badge" id="navCartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle menu">☰</button>
+    </div>
 </header>
 
 <!-- HERO SECTION -->
-
 <section class="hero" id="home">
-
     <div class="hero-content">
-
-        <h1>Welcome to Royal Spice Restaurant</h1>
-
+        <div class="hero-badge">Authentic Indian Culinary Experience</div>
+        <h1>Welcome to <span>Royal Spice</span> Restaurant</h1>
         <p>
-            Experience the authentic taste of Indian cuisine.
-            Enjoy delicious food, fresh ingredients and
-            unforgettable flavours with your family and friends.
+            Savour timeless royal recipes crafted with hand-roasted spices, slow-simmered gravies,
+            and warm hospitality. Browse our live menu, reserve your table, call your server, or settle your bill seamlessly.
         </p>
-
-        <a href="#recipes" class="hero-btn">
-            Explore Our Special Dishes
-        </a>
-
+        <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Explore Dynamic Menu</a>
+            <a href="#book-table" class="btn btn-outline">Reserve a Table</a>
+            <button class="btn btn-ghost" onclick="openWaiterModal()">Request Waiter</button>
+        </div>
     </div>
-
 </section>
 
-<!-- SPECIAL RECIPES -->
-
-<div class="section-title" id="recipes">
-
-    <h2>Our 3 Special Recipes</h2>
-
-    <p>Discover the delicious signature dishes of our restaurant.</p>
-
-</div>
-
-<section class="recipes">
-
-    <!-- RECIPE 1 -->
-
-    <div class="recipe-card">
-
-        <img
-        src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=80"
-        alt="Chicken Biryani">
-
-        <div class="recipe-info">
-
-            <h3>Royal Chicken Biryani</h3>
-
-            <p>
-                A traditional Indian delicacy prepared with
-                aromatic basmati rice, juicy chicken pieces,
-                fresh herbs and a special blend of royal spices.
-                Slow-cooked to perfection for a rich and
-                unforgettable taste.
-            </p>
-
-            <span class="price">₹220</span>
-
-            <a href="#contact" class="order-btn">
-                Order Now
-            </a>
-
+<!-- QUICK ACTION SERVICE STRIP -->
+<section class="service-strip">
+    <button class="service-tile" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+        <div class="service-icon">🍛</div>
+        <div>
+            <h4>Dynamic Live Menu</h4>
+            <p>Filter by course, veg/non-veg & spice</p>
         </div>
-
-    </div>
-
-    <!-- RECIPE 2 -->
-
-    <div class="recipe-card">
-
-        <img
-        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80"
-        alt="Butter Chicken">
-
-        <div class="recipe-info">
-
-            <h3>Special Butter Chicken</h3>
-
-            <p>
-                Tender chicken cooked in a creamy tomato gravy
-                with butter, fresh cream and traditional Indian
-                spices. Served with a rich flavour that makes
-                every bite special.
-            </p>
-
-            <span class="price">₹250</span>
-
-            <a href="#contact" class="order-btn">
-                Order Now
-            </a>
-
+    </button>
+    <button class="service-tile" onclick="document.getElementById('book-table').scrollIntoView({behavior:'smooth'})">
+        <div class="service-icon">📅</div>
+        <div>
+            <h4>Instant Table Booking</h4>
+            <p>Choose zone, date & time slot</p>
         </div>
-
-    </div>
-
-    <!-- RECIPE 3 -->
-
-    <div class="recipe-card">
-
-        <img
-        src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80"
-        alt="Paneer Masala">
-
-        <div class="recipe-info">
-
-            <h3>Punjabi Paneer Masala</h3>
-
-            <p>
-                Fresh paneer cubes cooked in a delicious
-                onion-tomato gravy with aromatic spices,
-                butter and fresh coriander. A perfect
-                vegetarian treat for every food lover.
-            </p>
-
-            <span class="price">₹180</span>
-
-            <a href="#contact" class="order-btn">
-                Order Now
-            </a>
-
+    </button>
+    <button class="service-tile" onclick="openWaiterModal()">
+        <div class="service-icon">🛎️</div>
+        <div>
+            <h4>Call a Waiter</h4>
+            <p>Water, cutlery or table assistance</p>
         </div>
-
-    </div>
-
+    </button>
+    <button class="service-tile" onclick="openBillDrawer()">
+        <div class="service-icon">💳</div>
+        <div>
+            <h4>Smart Billing & GST</h4>
+            <p>Coupons, split bill, UPI & receipt</p>
+        </div>
+    </button>
 </section>
 
-<!-- ABOUT RESTAURANT -->
-
-<section class="about" id="about">
-
-    <h2>About Our Restaurant</h2>
-
-    <p>
-        Royal Spice Restaurant is a place where traditional
-        Indian flavours meet quality and hospitality.
-        We prepare every dish using carefully selected
-        ingredients and authentic spices.
-
-        Our mission is to provide delicious food,
-        excellent service and a wonderful dining
-        experience for every customer.
-
-        Visit us with your family and friends and
-        enjoy the real taste of India!
-    </p>
-
-</section>
-
-<!-- CONTACT DETAILS -->
-
-<section class="contact" id="contact">
-
-    <h2>Visit & Contact Us</h2>
-
-    <div class="contact-box">
-
-        <p><strong>Restaurant Name:</strong> Royal Spice Restaurant</p>
-
-        <p><strong>Address:</strong> Main Market Road,
-        Near City Garden, Pune, Maharashtra - 411001</p>
-
-        <p><strong>Phone:</strong>
-        <a href="tel:+919876543210">+91 98765 43210</a></p>
-
-        <p><strong>Email:</strong>
-        <a href="mailto:royalspice@example.com">
-        royalspice@example.com</a></p>
-
-        <p><strong>Opening Hours:</strong>
-        10:00 AM – 11:00 PM</p>
-
-        <p><strong>Available:</strong>
-        Dine-In | Takeaway | Family Dining</p>
-
+<!-- DYNAMIC MENU SECTION -->
+<section class="section" id="menu">
+    <div class="section-header">
+        <div class="section-kicker">Fresh From Our Kitchen</div>
+        <h2>Our Dynamic Menu</h2>
+        <p>Filter dishes by category, dietary preference, or search by flavour — add straight to your table bill.</p>
     </div>
 
+    <div class="menu-controls">
+        <div class="category-tabs" id="categoryTabs"></div>
+        <div class="menu-filters">
+            <input type="text" id="menuSearch" class="search-input" placeholder="Search dishes (e.g. biryani, paneer)...">
+            <select id="dietFilter" class="diet-select" aria-label="Dietary filter">
+                <option value="all">All Dietary</option>
+                <option value="veg">Pure Veg Only</option>
+                <option value="nonveg">Non-Veg Only</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- BOOK A TABLE SECTION -->
+<section class="section section-alt" id="book-table">
+    <div class="section-header">
+        <div class="section-kicker">Reservations</div>
+        <h2>Book Your Table</h2>
+        <p>Reserve a cozy indoor booth, garden patio seat, or family lounge table in seconds.</p>
+    </div>
+
+    <div class="booking-layout">
+        <form class="panel" id="bookingForm">
+            <h3>Table Reservation</h3>
+            <p class="panel-sub">Instant confirmation with reservation ID — no waiting in line.</p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="resName">Guest Full Name *</label>
+                    <input type="text" id="resName" class="form-control" placeholder="e.g. Aarav Sharma" required>
+                </div>
+                <div class="form-group">
+                    <label for="resPhone">Phone Number *</label>
+                    <input type="tel" id="resPhone" class="form-control" placeholder="+91 98765 43210" required>
+                </div>
+                <div class="form-group">
+                    <label for="resDate">Reservation Date *</label>
+                    <input type="date" id="resDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="resTime">Time Slot *</label>
+                    <select id="resTime" class="form-control" required>
+                        <option value="12:30 PM">12:30 PM (Lunch)</option>
+                        <option value="01:30 PM">01:30 PM (Lunch)</option>
+                        <option value="02:30 PM">02:30 PM (Lunch)</option>
+                        <option value="07:00 PM">07:00 PM (Dinner)</option>
+                        <option value="08:00 PM" selected>08:00 PM (Prime Dinner)</option>
+                        <option value="09:00 PM">09:00 PM (Dinner)</option>
+                        <option value="10:00 PM">10:00 PM (Late Dinner)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="resGuests">Number of Guests *</label>
+                    <select id="resGuests" class="form-control" required>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4" selected>4 Guests</option>
+                        <option value="6">6 Guests</option>
+                        <option value="8">8 Guests (Family Table)</option>
+                        <option value="10+">10+ Guests (Group)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="resZone">Seating Zone</label>
+                    <select id="resZone" class="form-control">
+                        <option value="Indoor AC Dining">Indoor AC Dining</option>
+                        <option value="Garden Patio">Garden Patio</option>
+                        <option value="Family Lounge">Family Lounge</option>
+                        <option value="VIP Private Booth">VIP Private Booth</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label for="resNotes">Special Requests / Occasion</label>
+                    <input type="text" id="resNotes" class="form-control" placeholder="Birthday setup, baby chair, window seat, allergies...">
+                </div>
+                <div class="form-group full">
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding:13px;">
+                        Confirm Table Reservation
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div class="panel">
+            <h3>Your Reservations & Table Status</h3>
+            <p class="panel-sub">Active bookings & waiter requests for your device.</p>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="font-size:14px; color:var(--accent-hover);">Upcoming Bookings</strong>
+                <span id="bookingCountLabel" style="font-size:12.5px; color:var(--text-muted);">0 confirmed</span>
+            </div>
+            <div class="reservations-list" id="reservationsList"></div>
+
+            <div style="margin-top:26px; padding-top:20px; border-top:1px solid var(--border-subtle);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <strong style="font-size:14px; color:var(--accent-hover);">Active Waiter Requests</strong>
+                    <button class="btn btn-outline" style="padding:5px 12px; font-size:12px;" onclick="openWaiterModal()">+ New Call</button>
+                </div>
+                <div class="reservations-list" id="waiterRequestsList"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about">
+    <div class="section-header">
+        <div class="section-kicker">Our Heritage</div>
+        <h2>Crafted With Tradition & Care</h2>
+        <p>
+            Royal Spice Restaurant brings together regional Indian recipes, farm-fresh produce,
+            and gracious hospitality for unforgettable family meals and celebrations.
+        </p>
+    </div>
+
+    <div class="about-grid">
+        <div class="stat-card">
+            <strong>18+</strong>
+            <span>Signature Spices Roasted Daily In-House</span>
+        </div>
+        <div class="stat-card">
+            <strong>4.9 ★</strong>
+            <span>Rated By 2,400+ Happy Pune Diners</span>
+        </div>
+        <div class="stat-card">
+            <strong>100%</strong>
+            <span>Fresh Ingredients & Hygienic Open Kitchen</span>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section section-alt" id="contact">
+    <div class="section-header">
+        <div class="section-kicker">Visit Us</div>
+        <h2>Location & Contact</h2>
+        <p>Dine-in, takeaway, and private family celebrations in the heart of Pune.</p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-card">
+            <h4>📍 Address</h4>
+            <p>Royal Spice Restaurant<br>Main Market Road, Near City Garden<br>Pune, Maharashtra - 411001</p>
+        </div>
+        <div class="contact-card">
+            <h4>📞 Direct Desk</h4>
+            <p>
+                Phone: <a href="tel:+919876543210">+91 98765 43210</a><br>
+                Email: <a href="mailto:royalspice@example.com">royalspice@example.com</a>
+            </p>
+        </div>
+        <div class="contact-card">
+            <h4>🕒 Hours & Services</h4>
+            <p>Daily: 10:00 AM – 11:00 PM<br>Dine-In • Takeaway • Table Service</p>
+        </div>
+    </div>
 </section>
 
 <!-- FOOTER -->
-
 <footer>
-
-    <p>
-        © 2026 <span>Royal Spice Restaurant</span>.
-        All Rights Reserved.
-    </p>
-
-    <p>Made with ❤️ for Food Lovers</p>
-
+    <p>© 2026 <span>Royal Spice Restaurant</span>. All Rights Reserved. | Crafted for Seamless Dining</p>
 </footer>
 
+<!-- FLOATING QUICK DOCK -->
+<div class="floating-dock">
+    <button class="dock-btn dock-waiter" onclick="openWaiterModal()">
+        🔔 Call Waiter
+    </button>
+    <button class="dock-btn dock-bill" onclick="openBillDrawer()">
+        🧾 View Bill (<span id="dockCartCount">0</span>) • ₹<span id="dockTotal">0</span>
+    </button>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
+
+<!-- BILLING & ORDER DRAWER -->
+<aside class="drawer" id="billDrawer" aria-label="Order and Billing">
+    <div class="drawer-header">
+        <div>
+            <h3>Table Order & Billing</h3>
+            <span id="drawerTableLabel" style="font-size:12.5px; color:var(--accent-hover);">Active: Table 01</span>
+        </div>
+        <button class="close-btn" onclick="closeAllOverlays()" aria-label="Close billing drawer">×</button>
+    </div>
+
+    <div class="drawer-body">
+        <div id="cartItemsContainer"></div>
+
+        <div id="billingConfigSection" style="display:none; flex-direction:column; gap:16px;">
+            <!-- Kitchen Note -->
+            <div class="form-group">
+                <label for="kitchenNote">Kitchen / Preparation Note</label>
+                <input type="text" id="kitchenNote" class="form-control" placeholder="e.g. Make biryani medium spicy, serve naan hot">
+            </div>
+
+            <!-- Coupon Code -->
+            <div class="form-group">
+                <label for="couponInput">Promo Code <span style="color:var(--text-muted); font-weight:400;">(Try: ROYAL10 or WELCOME50)</span></label>
+                <div style="display:flex; gap:8px;">
+                    <input type="text" id="couponInput" class="form-control" style="flex:1;" placeholder="Enter promo code">
+                    <button type="button" class="btn btn-outline" onclick="applyCoupon()">Apply</button>
+                </div>
+                <small id="couponMessage" style="font-size:12px;"></small>
+            </div>
+
+            <!-- Waiter Tip -->
+            <div class="form-group">
+                <label>Waiter Tip / Service Appreciation</label>
+                <div class="pill-choices" id="tipChoices">
+                    <button type="button" class="choice-chip active" data-tip="0" onclick="setTipPercent(0)">No Tip</button>
+                    <button type="button" class="choice-chip" data-tip="5" onclick="setTipPercent(5)">5%</button>
+                    <button type="button" class="choice-chip" data-tip="10" onclick="setTipPercent(10)">10%</button>
+                    <button type="button" class="choice-chip" data-tip="15" onclick="setTipPercent(15)">15%</button>
+                </div>
+            </div>
+
+            <!-- Split Bill -->
+            <div class="form-group">
+                <label for="splitCount">Split Bill Among Guests</label>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <select id="splitCount" class="form-control" style="width:140px;" onchange="renderCart()">
+                        <option value="1">No Split (1)</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+                        <option value="6">6 Guests</option>
+                    </select>
+                    <span id="perPersonShare" style="font-size:13px; color:var(--accent-hover); font-weight:600;"></span>
+                </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-group">
+                <label>Payment Method</label>
+                <div class="pill-choices" id="paymentChoices">
+                    <button type="button" class="choice-chip active" data-pay="UPI" onclick="setPaymentMethod('UPI')">📱 UPI / QR</button>
+                    <button type="button" class="choice-chip" data-pay="Card" onclick="setPaymentMethod('Card')">💳 Card</button>
+                    <button type="button" class="choice-chip" data-pay="Cash" onclick="setPaymentMethod('Cash')">💵 Cash</button>
+                </div>
+            </div>
+
+            <div id="upiPreview" class="upi-box">
+                <strong>Instant UPI Checkout</strong><br>
+                UPI ID: <code>royalspice@upi</code> • Scan QR on generated invoice or pay directly at table.
+            </div>
+
+            <!-- Bill Summary -->
+            <div class="bill-box" id="billBreakdown"></div>
+        </div>
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter" style="display:none;">
+        <div style="display:flex; gap:10px;">
+            <button class="btn btn-danger-soft" onclick="clearCart()">Clear</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="checkoutAndGenerateBill()">
+                Generate Invoice & Pay
+            </button>
+        </div>
+    </div>
+</aside>
+
+<!-- CALL A WAITER MODAL -->
+<div class="modal" id="waiterModal" role="dialog" aria-modal="true" aria-labelledby="waiterModalTitle">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 id="waiterModalTitle">🛎️ Call a Waiter</h3>
+        <button class="close-btn" onclick="closeAllOverlays()" aria-label="Close modal">×</button>
+    </div>
+    <p style="font-size:13.5px; color:var(--text-secondary);">
+        Select what you need for <strong id="waiterTableBadge" style="color:var(--accent-hover);">Table 01</strong> and our floor captain will be right with you.
+    </p>
+
+    <div class="waiter-presets" id="waiterPresets">
+        <button type="button" class="preset-btn active" data-reason="Water & Glasses">💧 Water & Glasses</button>
+        <button type="button" class="preset-btn" data-reason="Extra Cutlery / Napkins">🍴 Cutlery & Napkins</button>
+        <button type="button" class="preset-btn" data-reason="Ready to Order">📋 Ready to Order</button>
+        <button type="button" class="preset-btn" data-reason="Clean / Clear Table">✨ Clear / Clean Table</button>
+        <button type="button" class="preset-btn" data-reason="Chef Recommendation">👨‍🍳 Chef Recommendation</button>
+        <button type="button" class="preset-btn" data-reason="Bring Physical Bill">🧾 Bring Physical Bill</button>
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+        <label for="waiterCustomNote">Optional Note for Waiter</label>
+        <input type="text" id="waiterCustomNote" class="form-control" placeholder="e.g. Need warm water, extra mint chutney...">
+    </div>
+
+    <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="submitWaiterCall()">
+        Send Request to Table Captain
+    </button>
+</div>
+
+<!-- TAX INVOICE / RECEIPT MODAL -->
+<div class="modal" id="receiptModal" role="dialog" aria-modal="true">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3>Tax Invoice Generated</h3>
+        <button class="close-btn" onclick="closeAllOverlays()" aria-label="Close receipt">×</button>
+    </div>
+
+    <div class="receipt-sheet" id="receiptContent"></div>
+
+    <div class="no-print" style="display:flex; gap:10px; margin-top:16px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="closeAllOverlays()">Done</button>
+    </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+const MENU_ITEMS = [
+    {
+        id: "biryani",
+        name: "Royal Chicken Biryani",
+        category: "Main Course",
+        diet: "nonveg",
+        spice: "Medium",
+        price: 220,
+        chefSpecial: true,
+        image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=80",
+        desc: "Aromatic long-grain basmati rice dum-cooked with tender marinated chicken, saffron, mint, and royal spices."
+    },
+    {
+        id: "butter-chicken",
+        name: "Special Butter Chicken",
+        category: "Main Course",
+        diet: "nonveg",
+        spice: "Mild",
+        price: 250,
+        chefSpecial: true,
+        image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80",
+        desc: "Char-grilled tandoori chicken simmered in a velvety tomato-cashew gravy finished with butter and fresh cream."
+    },
+    {
+        id: "paneer-masala",
+        name: "Punjabi Paneer Masala",
+        category: "Main Course",
+        diet: "veg",
+        spice: "Medium",
+        price: 180,
+        chefSpecial: true,
+        image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80",
+        desc: "Soft cottage cheese cubes cooked in rich spiced onion-tomato masala with roasted kasuri methi."
+    },
+    {
+        id: "paneer-tikka",
+        name: "Smoked Paneer Tikka Angara",
+        category: "Starters",
+        diet: "veg",
+        spice: "Medium",
+        price: 195,
+        chefSpecial: false,
+        image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80",
+        desc: "Tandoor-charred cottage cheese skewers marinated in hung curd, Kashmiri chilli, and aromatic garam masala."
+    },
+    {
+        id: "tandoori-platter",
+        name: "Murg Malai & Tikka Platter",
+        category: "Starters",
+        diet: "nonveg",
+        spice: "Spicy",
+        price: 310,
+        chefSpecial: true,
+        image: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=900&q=80",
+        desc: "Assortment of succulent clay-oven chicken tikkas served sizzling with mint-coriander chutney."
+    },
+    {
+        id: "dal-makhani",
+        name: "24-Hour Dal Makhani",
+        category: "Main Course",
+        diet: "veg",
+        spice: "Mild",
+        price: 170,
+        chefSpecial: false,
+        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80",
+        desc: "Whole black lentils slow-cooked overnight on charcoal with white butter, ginger juliennes, and cream."
+    },
+    {
+        id: "garlic-naan",
+        name: "Butter Garlic Naan",
+        category: "Breads & Rice",
+        diet: "veg",
+        spice: "Mild",
+        price: 55,
+        chefSpecial: false,
+        image: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=900&q=80",
+        desc: "Fluffy hand-stretched tandoori flatbread brushed generously with melted butter, roasted garlic, and cilantro."
+    },
+    {
+        id: "jeera-rice",
+        name: "Cumin Basmati Pulao",
+        category: "Breads & Rice",
+        diet: "veg",
+        spice: "Mild",
+        price: 110,
+        chefSpecial: false,
+        image: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=900&q=80",
+        desc: "Steamed aged basmati rice tempered in pure desi ghee with toasted cumin seeds and bay leaf."
+    },
+    {
+        id: "mango-lassi",
+        name: "Alphonso Mango Lassi",
+        category: "Desserts & Drinks",
+        diet: "veg",
+        spice: "Sweet",
+        price: 95,
+        chefSpecial: false,
+        image: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=900&q=80",
+        desc: "Creamy churned yogurt blended with Ratnagiri Alphonso mango pulp, green cardamom, and crushed pistachios."
+    },
+    {
+        id: "gulab-jamun",
+        name: "Warm Saffron Gulab Jamun",
+        category: "Desserts & Drinks",
+        diet: "veg",
+        spice: "Sweet",
+        price: 90,
+        chefSpecial: true,
+        image: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=900&q=80",
+        desc: "Golden milk-solid dumplings steeped in rose-cardamom sugar syrup, served warm with almond slivers."
+    }
+];
+
+const CATEGORIES = ["All", "Starters", "Main Course", "Breads & Rice", "Desserts & Drinks"];
+
+const state = {
+    activeCategory: "All",
+    dietFilter: "all",
+    searchQuery: "",
+    activeTable: localStorage.getItem("rs_table") || "Table 01",
+    cart: JSON.parse(localStorage.getItem("rs_cart") || "{}"),
+    reservations: JSON.parse(localStorage.getItem("rs_reservations") || "[]"),
+    waiterCalls: JSON.parse(localStorage.getItem("rs_waiter_calls") || "[]"),
+    selectedWaiterReason: "Water & Glasses",
+    couponCode: "",
+    tipPercent: 0,
+    paymentMethod: "UPI"
+};
+
+function saveState() {
+    localStorage.setItem("rs_table", state.activeTable);
+    localStorage.setItem("rs_cart", JSON.stringify(state.cart));
+    localStorage.setItem("rs_reservations", JSON.stringify(state.reservations));
+    localStorage.setItem("rs_waiter_calls", JSON.stringify(state.waiterCalls));
+}
+
+function showToast(message) {
+    const container = document.getElementById("toastContainer");
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3500);
+}
+
+function toggleMobileNav() {
+    document.getElementById("mainNav").classList.toggle("mobile-open");
+}
+
+/* INIT */
+document.addEventListener("DOMContentLoaded", () => {
+    const tableSelect = document.getElementById("activeTableSelect");
+    tableSelect.value = state.activeTable;
+    syncTableLabels();
+
+    tableSelect.addEventListener("change", (e) => {
+        state.activeTable = e.target.value;
+        saveState();
+        syncTableLabels();
+        showToast(`Switched active seating to ${state.activeTable}`);
+    });
+
+    const today = new Date().toISOString().split("T")[0];
+    const dateInput = document.getElementById("resDate");
+    dateInput.min = today;
+    dateInput.value = today;
+
+    document.getElementById("menuSearch").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value.trim().toLowerCase();
+        renderMenu();
+    });
+
+    document.getElementById("dietFilter").addEventListener("change", (e) => {
+        state.dietFilter = e.target.value;
+        renderMenu();
+    });
+
+    document.querySelectorAll("#waiterPresets .preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll("#waiterPresets .preset-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.selectedWaiterReason = btn.dataset.reason;
+        });
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", handleBookingSubmit);
+
+    renderCategoryTabs();
+    renderMenu();
+    renderCart();
+    renderReservations();
+    renderWaiterCalls();
+});
+
+function syncTableLabels() {
+    document.getElementById("drawerTableLabel").textContent = `Active: ${state.activeTable}`;
+    document.getElementById("waiterTableBadge").textContent = state.activeTable;
+}
+
+/* MENU RENDERING */
+function renderCategoryTabs() {
+    const container = document.getElementById("categoryTabs");
+    container.innerHTML = CATEGORIES.map(cat => `
+        <button class="tab-btn ${state.activeCategory === cat ? "active" : ""}" onclick="setCategory('${cat}')">
+            ${cat}
+        </button>
+    `).join("");
+}
+
+function setCategory(cat) {
+    state.activeCategory = cat;
+    renderCategoryTabs();
+    renderMenu();
+}
+
+function renderMenu() {
+    const grid = document.getElementById("menuGrid");
+    const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = state.activeCategory === "All" || item.category === state.activeCategory;
+        const matchDiet = state.dietFilter === "all" || item.diet === state.dietFilter;
+        const matchSearch = !state.searchQuery ||
+            item.name.toLowerCase().includes(state.searchQuery) ||
+            item.desc.toLowerCase().includes(state.searchQuery) ||
+            item.category.toLowerCase().includes(state.searchQuery);
+        return matchCat && matchDiet && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-menu">No dishes matched your filter. Try clearing the search or choosing "All".</div>`;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(item => {
+        const qty = state.cart[item.id] || 0;
+        const dietLabel = item.diet === "veg" ? "Veg" : "Non-Veg";
+        return `
+        <article class="dish-card">
+            <div class="dish-media">
+                <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80'">
+                <div class="dish-badges">
+                    <span class="diet-pill">
+                        <span class="diet-dot ${item.diet}"></span> ${dietLabel}
+                    </span>
+                    ${item.chefSpecial ? `<span class="chef-tag">Chef's Special</span>` : ""}
+                </div>
+            </div>
+            <div class="dish-body">
+                <div class="dish-meta">
+                    <span>${item.category}</span>
+                    <span>Spice: ${item.spice}</span>
+                </div>
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+                <div class="dish-footer">
+                    <span class="dish-price">₹${item.price}</span>
+                    ${qty === 0
+                        ? `<button class="btn btn-outline" onclick="updateCart('${item.id}', 1)">+ Add to Order</button>`
+                        : `<div class="qty-control">
+                               <button onclick="updateCart('${item.id}', -1)" aria-label="Decrease quantity">−</button>
+                               <span>${qty}</span>
+                               <button onclick="updateCart('${item.id}', 1)" aria-label="Increase quantity">+</button>
+                           </div>`
+                    }
+                </div>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+/* CART & BILLING LOGIC */
+function updateCart(id, delta) {
+    const next = (state.cart[id] || 0) + delta;
+    if (next <= 0) {
+        delete state.cart[id];
+    } else {
+        state.cart[id] = next;
+    }
+    saveState();
+    renderMenu();
+    renderCart();
+    if (delta > 0 && next === 1) {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        showToast(`Added ${item.name} to ${state.activeTable} bill`);
+    }
+}
+
+function clearCart() {
+    state.cart = {};
+    state.couponCode = "";
+    document.getElementById("couponInput").value = "";
+    document.getElementById("couponMessage").textContent = "";
+    saveState();
+    renderMenu();
+    renderCart();
+    showToast("Order cleared.");
+}
+
+function calculateBill() {
+    let subtotal = 0;
+    let totalItems = 0;
+    const lines = [];
+
+    for (const [id, qty] of Object.entries(state.cart)) {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        if (item && qty > 0) {
+            const lineTotal = item.price * qty;
+            subtotal += lineTotal;
+            totalItems += qty;
+            lines.push({ ...item, qty, lineTotal });
+        }
+    }
+
+    let discount = 0;
+    if (state.couponCode === "ROYAL10") {
+        discount = Math.round(subtotal * 0.10);
+    } else if (state.couponCode === "WELCOME50" && subtotal >= 250) {
+        discount = 50;
+    }
+
+    const taxable = Math.max(0, subtotal - discount);
+    const cgst = +(taxable * 0.025).toFixed(2);
+    const sgst = +(taxable * 0.025).toFixed(2);
+    const tip = Math.round(taxable * (state.tipPercent / 100));
+    const grandTotal = Math.round(taxable + cgst + sgst + tip);
+
+    return { lines, totalItems, subtotal, discount, taxable, cgst, sgst, tip, grandTotal };
+}
+
+function renderCart() {
+    const bill = calculateBill();
+    document.getElementById("navCartCount").textContent = bill.totalItems;
+    document.getElementById("dockCartCount").textContent = bill.totalItems;
+    document.getElementById("dockTotal").textContent = bill.grandTotal;
+
+    const container = document.getElementById("cartItemsContainer");
+    const configSection = document.getElementById("billingConfigSection");
+    const footer = document.getElementById("drawerFooter");
+
+    if (bill.lines.length === 0) {
+        container.innerHTML = `
+            <div class="empty-menu" style="padding:36px 16px;">
+                <p style="margin-bottom:14px;">Your table order is currently empty.</p>
+                <button class="btn btn-primary" onclick="closeAllOverlays(); document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+                    Browse Menu Dishes
+                </button>
+            </div>`;
+        configSection.style.display = "none";
+        footer.style.display = "none";
+        return;
+    }
+
+    configSection.style.display = "flex";
+    footer.style.display = "block";
+
+    container.innerHTML = bill.lines.map(item => `
+        <div class="cart-item">
+            <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <span>₹${item.price} × ${item.qty} = <strong>₹${item.lineTotal}</strong></span>
+            </div>
+            <div class="qty-control">
+                <button onclick="updateCart('${item.id}', -1)">−</button>
+                <span>${item.qty}</span>
+                <button onclick="updateCart('${item.id}', 1)">+</button>
+            </div>
+        </div>
+    `).join("");
+
+    const splitCount = parseInt(document.getElementById("splitCount").value, 10) || 1;
+    const shareEl = document.getElementById("perPersonShare");
+    shareEl.textContent = splitCount > 1
+        ? `₹${Math.ceil(bill.grandTotal / splitCount)} / guest`
+        : "";
+
+    document.getElementById("billBreakdown").innerHTML = `
+        <div class="bill-row"><span>Items Subtotal</span><span>₹${bill.subtotal.toFixed(2)}</span></div>
+        ${bill.discount > 0 ? `<div class="bill-row" style="color:#34d399;"><span>Promo (${state.couponCode})</span><span>-₹${bill.discount.toFixed(2)}</span></div>` : ""}
+        <div class="bill-row"><span>CGST (2.5%)</span><span>₹${bill.cgst.toFixed(2)}</span></div>
+        <div class="bill-row"><span>SGST (2.5%)</span><span>₹${bill.sgst.toFixed(2)}</span></div>
+        ${bill.tip > 0 ? `<div class="bill-row"><span>Waiter Tip (${state.tipPercent}%)</span><span>₹${bill.tip.toFixed(2)}</span></div>` : ""}
+        <div class="bill-row total"><span>Grand Total</span><span>₹${bill.grandTotal}</span></div>
+    `;
+}
+
+function applyCoupon() {
+    const code = document.getElementById("couponInput").value.trim().toUpperCase();
+    const msg = document.getElementById("couponMessage");
+    const bill = calculateBill();
+
+    if (code === "ROYAL10") {
+        state.couponCode = code;
+        msg.style.color = "#34d399";
+        msg.textContent = "ROYAL10 applied: 10% off your food subtotal!";
+    } else if (code === "WELCOME50") {
+        if (bill.subtotal < 250) {
+            msg.style.color = "#fca5a5";
+            msg.textContent = "WELCOME50 requires a minimum subtotal of ₹250.";
+            return;
+        }
+        state.couponCode = code;
+        msg.style.color = "#34d399";
+        msg.textContent = "WELCOME50 applied: ₹50 instant discount!";
+    } else {
+        state.couponCode = "";
+        msg.style.color = "#fca5a5";
+        msg.textContent = "Invalid code. Try ROYAL10 or WELCOME50.";
+    }
+    renderCart();
+}
+
+function setTipPercent(pct) {
+    state.tipPercent = pct;
+    document.querySelectorAll("#tipChoices .choice-chip").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.tip, 10) === pct);
+    });
+    renderCart();
+}
+
+function setPaymentMethod(method) {
+    state.paymentMethod = method;
+    document.querySelectorAll("#paymentChoices .choice-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pay === method);
+    });
+    const upiBox = document.getElementById("upiPreview");
+    if (method === "UPI") {
+        upiBox.innerHTML = `<strong>Instant UPI Checkout</strong><br>UPI ID: <code>royalspice@upi</code> • Ready for GPay / PhonePe / Paytm.`;
+    } else if (method === "Card") {
+        upiBox.innerHTML = `<strong>Card Terminal at Table</strong><br>Our server will bring the wireless Visa/Mastercard/RuPay POS machine.`;
+    } else {
+        upiBox.innerHTML = `<strong>Pay Cash at Table / Counter</strong><br>Invoice will be marked for cash collection.`;
+    }
+}
+
+function checkoutAndGenerateBill() {
+    const bill = calculateBill();
+    if (bill.lines.length === 0) return;
+
+    const invNo = "INV-" + Math.floor(100000 + Math.random() * 900000);
+    const now = new Date().toLocaleString();
+    const note = document.getElementById("kitchenNote").value.trim();
+    const splitCount = parseInt(document.getElementById("splitCount").value, 10) || 1;
+    const payStatus = state.paymentMethod === "Cash" ? "DUE IN CASH AT COUNTER" : `PAID VIA ${state.paymentMethod.toUpperCase()}`;
+
+    document.getElementById("receiptContent").innerHTML = `
+        <h3>ROYAL SPICE RESTAURANT</h3>
+        <p style="text-align:center; font-size:12px; color:#555;">
+            Main Market Road, Near City Garden, Pune - 411001<br>
+            GSTIN: 27AABCR1234F1Z5 • Ph: +91 98765 43210
+        </p>
+        <div class="receipt-divider"></div>
+        <div class="receipt-row"><span>Invoice: <strong>${invNo}</strong></span><span>${state.activeTable}</span></div>
+        <div class="receipt-row"><span>Date: ${now}</span><span></span></div>
+        ${note ? `<p style="font-size:12px; color:#444; margin-top:4px;">Note: ${escapeHtml(note)}</p>` : ""}
+        <div class="receipt-divider"></div>
+        ${bill.lines.map(item => `
+            <div class="receipt-row">
+                <span>${item.name} × ${item.qty}</span>
+                <span>₹${item.lineTotal.toFixed(2)}</span>
+            </div>
+        `).join("")}
+        <div class="receipt-divider"></div>
+        <div class="receipt-row"><span>Subtotal</span><span>₹${bill.subtotal.toFixed(2)}</span></div>
+        ${bill.discount > 0 ? `<div class="receipt-row"><span>Discount (${state.couponCode})</span><span>-₹${bill.discount.toFixed(2)}</span></div>` : ""}
+        <div class="receipt-row"><span>CGST (2.5%)</span><span>₹${bill.cgst.toFixed(2)}</span></div>
+        <div class="receipt-row"><span>SGST (2.5%)</span><span>₹${bill.sgst.toFixed(2)}</span></div>
+        ${bill.tip > 0 ? `<div class="receipt-row"><span>Waiter Tip (${state.tipPercent}%)</span><span>₹${bill.tip.toFixed(2)}</span></div>` : ""}
+        <div class="receipt-divider"></div>
+        <div class="receipt-row" style="font-size:16px; font-weight:700;">
+            <span>TOTAL AMOUNT</span>
+            <span>₹${bill.grandTotal}.00</span>
+        </div>
+        ${splitCount > 1 ? `<div class="receipt-row" style="font-size:12.5px; color:#333;"><span>Split (${splitCount} guests)</span><span>₹${Math.ceil(bill.grandTotal / splitCount)} each</span></div>` : ""}
+        <p style="text-align:center; margin-top:14px; font-weight:700; padding:6px; background:#f3f4f6; border-radius:6px;">
+            STATUS: ${payStatus}
+        </p>
+        <p style="text-align:center; font-size:12px; color:#555; margin-top:10px;">
+            Thank you for dining with Royal Spice Restaurant!
+        </p>
+    `;
+
+    closeAllOverlays();
+    document.getElementById("overlay").classList.add("open");
+    document.getElementById("receiptModal").classList.add("open");
+
+    state.cart = {};
+    state.couponCode = "";
+    saveState();
+    renderMenu();
+    renderCart();
+    showToast(`Invoice ${invNo} generated!`);
+}
+
+/* BOOK A TABLE LOGIC */
+function handleBookingSubmit(e) {
+    e.preventDefault();
+    const booking = {
+        id: "RS-" + Math.floor(1000 + Math.random() * 9000),
+        name: document.getElementById("resName").value.trim(),
+        phone: document.getElementById("resPhone").value.trim(),
+        date: document.getElementById("resDate").value,
+        time: document.getElementById("resTime").value,
+        guests: document.getElementById("resGuests").value,
+        zone: document.getElementById("resZone").value,
+        notes: document.getElementById("resNotes").value.trim()
+    };
+
+    state.reservations.unshift(booking);
+    saveState();
+    renderReservations();
+    e.target.reset();
+    document.getElementById("resDate").value = new Date().toISOString().split("T")[0];
+    showToast(`Table confirmed! Booking ID: ${booking.id}`);
+}
+
+function renderReservations() {
+    const list = document.getElementById("reservationsList");
+    document.getElementById("bookingCountLabel").textContent = `${state.reservations.length} confirmed`;
+
+    if (state.reservations.length === 0) {
+        list.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">No reservations yet. Book a table using the form.</p>`;
+        return;
+    }
+
+    list.innerHTML = state.reservations.map(r => `
+        <div class="booking-item">
+            <div>
+                <strong>${r.id} • ${escapeHtml(r.name)} (${r.guests} Guests)</strong>
+                <p>${r.date} at ${r.time} • ${r.zone}</p>
+                ${r.notes ? `<p style="color:var(--text-muted);">Note: ${escapeHtml(r.notes)}</p>` : ""}
+                <span class="status-pill" style="margin-top:6px;">Confirmed</span>
+            </div>
+            <button class="btn btn-danger-soft" style="padding:5px 10px; font-size:12px;" onclick="cancelReservation('${r.id}')">Cancel</button>
+        </div>
+    `).join("");
+}
+
+function cancelReservation(id) {
+    state.reservations = state.reservations.filter(r => r.id !== id);
+    saveState();
+    renderReservations();
+    showToast(`Reservation ${id} cancelled.`);
+}
+
+/* CALL A WAITER LOGIC */
+function submitWaiterCall() {
+    const note = document.getElementById("waiterCustomNote").value.trim();
+    const call = {
+        id: "W-" + Math.floor(100 + Math.random() * 900),
+        table: state.activeTable,
+        reason: state.selectedWaiterReason,
+        note,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    };
+
+    state.waiterCalls.unshift(call);
+    saveState();
+    renderWaiterCalls();
+    document.getElementById("waiterCustomNote").value = "";
+    closeAllOverlays();
+    showToast(`Waiter notified for ${call.table}: ${call.reason} (ETA ~2 mins)`);
+}
+
+function renderWaiterCalls() {
+    const list = document.getElementById("waiterRequestsList");
+    if (state.waiterCalls.length === 0) {
+        list.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">No active waiter requests. Tap "Call Waiter" anytime.</p>`;
+        return;
+    }
+
+    list.innerHTML = state.waiterCalls.map(c => `
+        <div class="booking-item">
+            <div>
+                <strong>${c.table} • ${escapeHtml(c.reason)}</strong>
+                <p>Requested at ${c.time}${c.note ? " — " + escapeHtml(c.note) : ""}</p>
+                <span class="status-pill" style="margin-top:6px;">Server Dispatched</span>
+            </div>
+            <button class="btn btn-ghost" style="padding:5px 10px; font-size:12px;" onclick="resolveWaiterCall('${c.id}')">Resolved</button>
+        </div>
+    `).join("");
+}
+
+function resolveWaiterCall(id) {
+    state.waiterCalls = state.waiterCalls.filter(c => c.id !== id);
+    saveState();
+    renderWaiterCalls();
+    showToast("Service request marked resolved.");
+}
+
+/* MODALS & DRAWERS */
+function openBillDrawer() {
+    closeAllOverlays();
+    document.getElementById("overlay").classList.add("open");
+    document.getElementById("billDrawer").classList.add("open");
+}
+
+function openWaiterModal() {
+    closeAllOverlays();
+    document.getElementById("overlay").classList.add("open");
+    document.getElementById("waiterModal").classList.add("open");
+}
+
+function closeAllOverlays() {
+    document.getElementById("overlay").classList.remove("open");
+    document.getElementById("billDrawer").classList.remove("open");
+    document.getElementById("waiterModal").classList.remove("open");
+    document.getElementById("receiptModal").classList.remove("open");
+}
+
+function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[ch]));
+}
+</script>
 </body>
 </html>
